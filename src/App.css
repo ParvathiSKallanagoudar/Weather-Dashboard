@@ -1,0 +1,228 @@
+/* 🌦 General Page Layout */
+.App {
+  font-family: "Poppins", sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #89f7fe, #66a6ff);
+  color: #222;
+  min-height: 100vh;
+  padding: 40px 20px;
+  transition: all 0.4s ease;
+}
+
+/* 🌤 Weather Container */
+.weather-container {
+  max-width: 420px;
+  margin: auto;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  padding: 30px;
+  color: #fff;
+}
+
+/* 🔍 Search Section */
+.search-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.search-input {
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  outline: none;
+  width: 70%;
+  font-size: 1rem;
+  background-color: #fff;
+  color: #333;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  border-color: #0984e3;
+  box-shadow: 0 0 12px rgba(9, 132, 227, 0.6);
+  background-color: #f8f9fa;
+}
+
+.search-input:hover {
+  box-shadow: 0 0 10px rgba(9, 132, 227, 0.3);
+}
+
+.search-btn {
+  background: linear-gradient(135deg, #0984e3, #74b9ff);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #74b9ff, #0984e3);
+}
+
+/* 🌦 Weather Card */
+.weather-card {
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 15px;
+  padding: 20px;
+  color: #f1f1f1;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.weather-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.weather-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+.temp {
+  font-size: 2.8rem;
+  font-weight: 600;
+  margin: 10px 0;
+  color: #74b9ff;
+}
+
+.weather-card img {
+  width: 80px;
+  height: 80px;
+}
+
+/* 🌈 Section Titles */
+.title,
+.dashboard-title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 25px;
+  background: linear-gradient(90deg, #74b9ff, #00cec9);
+ -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 🌍 Dashboard Layout */
+.dashboard {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+/* Controls */
+.dashboard-controls {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+/* Grid for City Cards */
+.weather-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.favorites-section h3,
+.all-cities-section h3 {
+  text-align: left;
+  margin-top: 30px;
+  color: #ffd60a;
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+
+/* 📊 Chart Container */
+.chart-container {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 15px;
+  margin-top: 15px;
+  color: #fff;
+  transition: all 0.3s ease-in-out;
+}
+
+.light .chart-container {
+  background: rgba(255, 255, 255, 0.9);
+  color: #222;
+}
+
+.light .chart-container .recharts-cartesian-axis-tick-value tspan {
+  fill: #222 !important;
+}
+
+.light .chart-container .recharts-cartesian-grid line {
+  stroke: rgba(0, 0, 0, 0.2) !important;
+}
+
+/* 📈 Stats Box */
+.stats-container {
+  margin-top: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 12px;
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* 🌗 Light Mode Support */
+.light .weather-card {
+  background: rgba(255, 255, 255, 0.85);
+  color: #222;
+}
+.light .temp {
+  color: #0984e3;
+}
+.light .stats-container {
+  background: rgba(0, 0, 0, 0.05);
+  color: #222;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 900px) {
+  .dashboard-title {
+    font-size: 1.6rem;
+  }
+  .weather-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-title {
+    font-size: 1.3rem;
+  }
+  .search-section {
+    flex-direction: column;
+  }
+  .search-input {
+    width: 100%;
+  }
+  .weather-grid {
+    grid-template-columns: 1fr;
+  }
+  .weather-card {
+    padding: 15px;
+  }
+  .chart-container {
+    height: auto;
+  }
+}
